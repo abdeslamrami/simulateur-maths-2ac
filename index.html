@@ -475,8 +475,11 @@ function M(ch,n,title,page,inp,fn,a1,a2){
  (BANK[ch]=BANK[ch]||[]).push([title,fn,a1,a2])}
 function res(l,vis){return {l:l,r:l[l.length-1],vis:vis||''}}
 function seg(p,c,w){var s='';for(var i=0;i<p.length;i++){var a=p[i],b=p[(i+1)%p.length];s+=L(a[0],a[1],b[0],b[1],c||ENC,w||2)}return s}
-function graphe2(f){var X=function(x){return 565+x*14},Y=function(y){return 292-y*7},s=L(470,292,662,292,GRIS,1.5)+L(565,230,565,355,GRIS,1.5),p=null,x,y;
- for(x=-6.5;x<=6.5;x+=.25){y=f(x);if(isFinite(y)&&Math.abs(y)<=8.6){if(p&&Math.abs(y-p[1])<8)s+=L(X(p[0]),Y(p[1]),X(x),Y(y),'var(--ta)',2.5);p=[x,y]}else p=null}return s+T(655,284,'x',{s:13})+T(578,238,'y',{s:13})}
+function graphe2(f){var u=14,cx=340,cy=300,X=function(x){return cx+x*u},Y=function(y){return cy-y*u},s=R(cx-8.6*u,cy-7.6*u,17.2*u,15.2*u,'var(--bg)',GRIS,6,1),p=null,x,y,i;
+ for(i=-8;i<=8;i++){s+=L(X(i),Y(7),X(i),Y(-7),'rgba(128,128,128,.25)',1);if(i&&i%2===0)s+=T(X(i),cy+11,String(i).replace('-','−'),{s:8})}
+ for(i=-7;i<=7;i++){s+=L(X(-8),Y(i),X(8),Y(i),'rgba(128,128,128,.25)',1);if(i&&i%2===0)s+=T(cx-8,Y(i)+3,String(i).replace('-','−'),{s:8})}
+ s+=L(X(-8.4),cy,X(8.4),cy,ENC,1.8)+L(cx,Y(7.4),cx,Y(-7.4),ENC,1.8)+T(X(8.3),cy-5,'x',{s:11,b:1})+T(cx+8,Y(6.9),'y',{s:11,b:1})+T(cx-7,cy+11,'O',{s:9,b:1});
+ for(x=-8;x<=8;x+=.125){y=f(x);if(isFinite(y)&&Math.abs(y)<=7){if(p&&Math.abs(y-p[1])<6)s+=L(X(p[0]),Y(p[1]),X(x),Y(y),'#2f6fd6',3);p=[x,y]}else p=null}return s}
 function tri(A,B,C_,lab){var s=seg([A,B,C_]);(lab||[]).forEach(function(l){s+=T(l[0],l[1],l[2],{s:15,b:1})});return s}
 function sm(k,l,a,b,v){return sl(k,l,a,b,v,1)}
 chap(101,'Fractions','Additionner, multiplier et placer des fractions.',{lbl:'F',lab:'Prêt à réussir'});
@@ -580,7 +583,7 @@ function mx(k,first){return (first?N(k):(k<0?'− ':'+ ')+N(Math.abs(k)))}
 var G3,OBJ3;
 (function(){
 var W={E:'Exemple',B:'Binôme',S:'Seul',M:'Maison'},BL='#2f6fd6',OR='#e8871e',VE='#3f9b4f';
-function f(x){return fr2(Math.round(x*1000),1000)}
+function f(x){var d=1;while(d<1000&&Math.abs(x*d-Math.round(x*d))>1e-7)d++;return fr2(Math.round(x*d),d)}
 function eqs(a,b,c){function k(v,n,first){return (v<0?(first?'−':' − '):(first?'':' + '))+(Math.abs(v)===1?'':Math.abs(v))+n}return k(a,'x',1)+k(b,'y')+' = '+f(c)}
 function P(d,fl,st,w){return '<path d="'+d+'" fill="'+(fl||'none')+'" stroke="'+(st||'#333')+'" stroke-width="'+(w===undefined?1.5:w)+'" stroke-linejoin="round" stroke-linecap="round"/>'}
 /* objets dessinés : [nom, x, y] */
@@ -598,7 +601,7 @@ function graph(D,pt){var cx=340,cy=278,u=12,px=pt?pt[0]:0,py=pt?pt[1]:0,ox=Math.
  for(i=-11;i<=11;i++)s+=L(cx+i*12,206,cx+i*12,354,'rgba(128,128,128,.18)',1);for(i=-6;i<=6;i++)s+=L(202,cy+i*12,478,cy+i*12,'rgba(128,128,128,.18)',1);
  if(Y(0)>206&&Y(0)<354)s+=L(204,Y(0),476,Y(0),GRIS,1.8);if(X(0)>204&&X(0)<476)s+=L(X(0),208,X(0),352,GRIS,1.8);
  D.forEach(function(d,k){var pts=[],t,x,y;for(t=0;t<=280;t+=2){x=ox+(200+t-cx)/u;y=(d[2]-d[0]*x)/d[1];if(Y(y)>207&&Y(y)<353)pts.push((200+t)+' '+Y(y).toFixed(1))}if(pts.length>1)s+=P('M'+pts.join('L'),'none',k?OR:BL,3);s+=T(490,230+k*22,eqs(d[0],d[1],d[2]),{a:'start',s:14,b:1,f:k?OR:BL})});
- if(pt)s+=C(X(px),Y(py),6,VE,'#fff',2)+T(X(px)+10,Y(py)-8,'('+f(px)+' ; '+f(py)+')',{a:'start',s:14,b:1,f:VE});return s}
+ if(pt)s+=C(X(px),Y(py),6,VE,'#fff',2)+T(X(px)>350?X(px)-10:X(px)+10,Y(py)-8,'('+f(px)+' ; '+f(py)+')',{a:X(px)>350?'end':'start',s:14,b:1,f:VE});return s}
 G3=graph;OBJ3=obj;
 function deux(o1,o2,p1,p2){return obj(o1,230,262)+obj(o2,440,262)+T(230,330,p1,{s:17,b:1,f:BL})+T(440,330,p2,{s:17,b:1,f:OR})}
 var T1=[['B','4 stylos et 3 cahiers : 20 DH','stylo','cahier',4,3,20,'prix d’un stylo','prix d’un cahier'],['B','billets 50 DH et 10 DH : 1400 DH','billet','billet',50,10,1400,'billets adultes','billets enfants'],['S','70 exercices : 3 jours et 2 jours','cahier','cahier',3,2,70,'exercices/jour (élève 1)','exercices/jour (élève 2)'],['M','usine : 4 h et 3 h, total 60 h','boîte','boîte',4,3,60,'produits A','produits B']].map(function(d){return [d[0],d[1],[d[1],'x : '+d[7]+' ; y : '+d[8],'J’écris : '+d[4]+' × x + '+d[5]+' × y = '+d[6],'Équation : '+eqs(d[4],d[5],d[6])],deux(d[2],d[3],'x','y')]});
@@ -678,24 +681,49 @@ var EQ=[sm('a','a',1,6,2),sm('b','b',1,6,3),sm('x','x',-6,6,3)];
 function yx(a,b,x){return res(['Point d’abscisse '+N(x)+' sur '+a+'x + '+b+'y = '+a*b,'J’isole y : y = ('+a*b+' − '+a+'x) / '+b,'y = ('+a*b+' − '+P(a*x)+') / '+b,'y = '+fr2(a*b-a*x,b)])}
 M(6,1,'Exprimer y en fonction de x',100,EQ,function(V){return yx(+V.a,+V.b,+V.x)},{a:3,b:4,x:-4},{a:5,b:2,x:6});
 M(6,2,'Tracer ax + by = c',103,EQ,function(V){var a=+V.a,b=+V.b;return res([a+'x + '+b+'y = '+a*b,'x = 0 donne y = '+a,'y = 0 donne x = '+b,'La droite coupe les axes en ces points'],graphe2(function(t){return a-a*t/b}))},{a:4,b:5,x:0},{a:6,b:3,x:0});
+/* ===== figures d’angles : arc arrondi au sommet de chaque angle étudié ===== */
+var RD='#d9363e',BU='#2f6fd6',GN='#3f9b4f';
+function pA(x,y,r,d){return [x+r*Math.cos(d*Math.PI/180),y-r*Math.sin(d*Math.PI/180)]}
+function ang(x,y,d1,d2,r,col,lab){var sw=((d2-d1)%360+360)%360,p=pA(x,y,r,d1),q=pA(x,y,r,d1+sw),m=pA(x,y,r+17,d1+sw/2);
+ return '<path d="M'+x+' '+y+'L'+p[0]+' '+p[1]+'A'+r+' '+r+' 0 '+(sw>180?1:0)+' 0 '+q[0]+' '+q[1]+'Z" fill="'+col+'" opacity=".18"/><path d="M'+p[0]+' '+p[1]+'A'+r+' '+r+' 0 '+(sw>180?1:0)+' 0 '+q[0]+' '+q[1]+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>'+(lab?T(m[0],m[1]+4,lab,{s:13,b:1,f:col}):'')}
+function ln(a,b,c,w){return L(a[0],a[1],b[0],b[1],c||ENC,w||2)}
+function secantes(a,e){var o=[340,280],s=ln([190,280],[490,280])+ln(pA(340,280,105,a),pA(340,280,105,a+180));
+ s+=ang(340,280,0,a,34,RD,a+'°');if(e>=1)s+=ang(340,280,180,180+a,34,RD,a+'°');if(e>=2)s+=ang(340,280,a,180,25,BU,(180-a)+'°')+ang(340,280,180+a,360,25,BU,(180-a)+'°');return s+C(340,280,4,ENC,'none',0)}
+function paralleles(a,e){var y1=235,y2=335,dx=100/Math.tan(a*Math.PI/180),P1=[340+dx/2,y1],P2=[340-dx/2,y2],s=ln([150,y1],[530,y1])+ln([150,y2],[530,y2]);
+ s+=ln(pA(P1[0],y1,48,a),pA(P2[0],y2,48,a+180),'var(--ta)',2.5)+T(542,y1+5,'(d1)',{s:14,b:1})+T(542,y2+5,'(d2)',{s:14,b:1});
+ s+=ang(P1[0],y1,180,180+a,28,RD,a+'°');if(e>=2)s+=ang(P2[0],y2,0,a,28,RD,e>=3?a+'°':'?');return s}
+function dirv(P,Q_){return Math.atan2(P[1]-Q_[1],Q_[0]-P[0])*180/Math.PI}
+function coin(P,Q_,R2,r,col,lab){var a=dirv(P,Q_),b=dirv(P,R2);if(((b-a)%360+360)%360>180){var t=a;a=b;b=t}return ang(P[0],P[1],a,b,r,col,lab)}
+function polyg(pts,noms){var s='',c=[0,0];pts.forEach(function(p){c[0]+=p[0]/pts.length;c[1]+=p[1]/pts.length});pts.forEach(function(p,i){var q=pts[(i+1)%pts.length],dx=p[0]-c[0],dy=p[1]-c[1],l=Math.sqrt(dx*dx+dy*dy)||1;s+=ln(p,q,ENC,2.5);if(noms&&noms[i])s+=T(p[0]+dx/l*16,p[1]+dy/l*16+5,noms[i],{s:16,b:1})});return s}
+function triAB(a,b){var t=Math.tan(a*Math.PI/180),u=Math.tan(b*Math.PI/180),ra=a*Math.PI/180,c=Math.sin(b*Math.PI/180)/Math.sin((a+b)*Math.PI/180),xc=c*Math.cos(ra),yc=c*Math.sin(ra),minx=Math.min(0,xc),maxx=Math.max(1,xc),k=Math.min(300/(maxx-minx),130/yc),x0=340-k*(minx+maxx)/2;
+ return [[x0,350],[x0+k,350],[x0+k*xc,350-k*yc]]}
+function figTri(a,b,e,c3){var p=triAB(a,b);return polyg(p,['A','B','C'])+coin(p[0],p[1],p[2],24,RD,a+'°')+coin(p[1],p[0],p[2],24,BU,b+'°')+coin(p[2],p[0],p[1],20,GN,e>=3?c3:'?')}
+function figBis(a,e){var o=[340-120*Math.cos(a*Math.PI/360),290+0],O_=[260,340],s=ln(O_,pA(260,340,190,0))+ln(O_,pA(260,340,150,a));
+ if(e<1)return s+ang(260,340,0,a,44,RD,a+'°')+T(248,358,'O',{s:15,b:1});s+=ln(O_,pA(260,340,180,a/2),'var(--ta)',2.5)+T(pA(260,340,194,a/2)[0],pA(260,340,194,a/2)[1],'z',{s:16,b:1});
+ var v=e>=3?String(a/2).replace('.',',')+'°':'?';return s+ang(260,340,0,a/2,56,RD,v)+ang(260,340,a/2,a,48,RD,v)+T(248,358,'O',{s:15,b:1})}
+function figPara(a,e){var h=120,d=h/Math.tan(a*Math.PI/180),w=200,x0=340-(w+d)/2,p=[[x0,345],[x0+w,345],[x0+w+d,345-h],[x0+d,345-h]],s=polyg(p,['A','B','C','D']),v=[a,180-a,a,180-a];
+ [0,2,1,3].forEach(function(i,k){if(k===0||(k===1&&e>=2)||e>=3)s+=coin(p[i],p[(i+1)%4],p[(i+3)%4],22,i%2?BU:RD,v[i]+'°')});return s}
+function figCong(a,b,g,e){var k=Math.min(13,120/(b*Math.sin(g*Math.PI/180)||1),120/Math.max(a,b)),s='';
+ [[170,['A','B','C']],[450,['D','E','F']]].forEach(function(t){var A=[t[0]+Math.max(0,-b*k*Math.cos(g*Math.PI/180)),345],B=[A[0]+a*k,345],C2=pA(A[0],345,b*k,g),p=[A,B,C2];
+  s+=polyg(p,t[1])+coin(A,B,C2,20,RD,g+'°')+T((A[0]+B[0])/2,362,a+' cm',{s:12,b:1,f:BU})+T((A[0]+C2[0])/2-24,(345+C2[1])/2,b+' cm',{s:12,b:1,f:GN})});return s}
 /* L7 */
 var ANG=[sm('a','angle (°)',20,160,50)];
 function paral(a){var r=a*Math.PI/180,dx=60/Math.tan(r);return L(470,250,660,250,ENC,2)+L(470,310,660,310,ENC,2)+L(565-dx*.9,334,565+dx*.9,226,'var(--ta)',2)}
-M(7,1,'Angles opposés par le sommet',117,ANG,function(V){var a=+V.a;return res(['Deux droites sécantes : un angle mesure '+a+'°','L’angle opposé par le sommet lui est égal','L’angle adjacent : 180° − '+a+'°','Angles : '+a+'° et '+(180-a)+'°'])},{a:35},{a:128});
-M(7,2,'Angles alternes-internes',119,ANG,function(V){var a=+V.a;return res(['(d1) // (d2), une sécante fait un angle de '+a+'°','Les droites sont parallèles','Les angles alternes-internes sont égaux','L’autre angle mesure '+a+'°'],paral(cl(a,35,145)))},{a:64},{a:112});
+M(7,1,'Angles opposés par le sommet',117,ANG,function(V){var a=+V.a;return res(['Deux droites sécantes : un angle mesure '+a+'°','L’angle opposé par le sommet lui est égal','L’angle adjacent : 180° − '+a+'°','Angles : '+a+'° et '+(180-a)+'°'],secantes(a,+V.e))},{a:35},{a:128});
+M(7,2,'Angles alternes-internes',119,ANG,function(V){var a=+V.a;return res(['(d1) // (d2), une sécante fait un angle de '+a+'°','Les droites sont parallèles','Les angles alternes-internes sont égaux','L’autre angle mesure '+a+'°'],paralleles(Math.max(35,Math.min(145,a)),+V.e))},{a:64},{a:112});
 var TA=[sm('a','angle A',20,100,60),sm('b','angle B',20,70,50)];
-M(7,3,'Angles d’un triangle',126,TA,function(V){var a=+V.a,b=+V.b;return res(['Â = '+a+'° et B̂ = '+b+'°','La somme des angles vaut 180°','Ĉ = 180° − '+a+'° − '+b+'°','Ĉ = '+(180-a-b)+'°'],tri([470,340],[650,340],[540,240],[[465,355,'A'],[658,355,'B'],[540,232,'C']]))},{a:45,b:65},{a:95,b:30});
+M(7,3,'Angles d’un triangle',126,TA,function(V){var a=+V.a,b=+V.b;return res(['Â = '+a+'° et B̂ = '+b+'°','La somme des angles vaut 180°','Ĉ = 180° − '+a+'° − '+b+'°','Ĉ = '+(180-a-b)+'°'],figTri(a,b,+V.e,(180-a-b)+'°'))},{a:45,b:65},{a:95,b:30});
 /* L8 */
 var SD=[sm('a','côté (cm)',3,9,5),sm('b','côté (cm)',3,9,7),sm('g','angle (°)',30,120,60)];
 function deux(){return tri([470,340],[550,340],[500,260])+tri([575,340],[655,340],[605,260])}
-M(8,1,'Éléments homologues',137,SD,function(V){return res(['ABC et DEF sont congrus : AB = '+V.a+' cm, Â = '+V.g+'°','A ↔ D, B ↔ E, C ↔ F','AB ↔ DE et Â ↔ D̂','DE = '+V.a+' cm et D̂ = '+V.g+'°'],deux())},{a:4,b:6,g:40},{a:8,b:5,g:110});
-M(8,2,'Congruence : côté-angle-côté',141,SD,function(V){return res(['AB = DE = '+V.a+' cm ; AC = DF = '+V.b+' cm','Â = D̂ = '+V.g+'° (angle compris)','Deux côtés et l’angle compris égaux','ABC et DEF sont congrus'],deux())},{a:6,b:8,g:75},{a:3,b:9,g:50});
+M(8,1,'Éléments homologues',137,SD,function(V){return res(['ABC et DEF sont congrus : AB = '+V.a+' cm, Â = '+V.g+'°','A ↔ D, B ↔ E, C ↔ F','AB ↔ DE et Â ↔ D̂','DE = '+V.a+' cm et D̂ = '+V.g+'°'],figCong(+V.a,+V.b,+V.g,+V.e))},{a:4,b:6,g:40},{a:8,b:5,g:110});
+M(8,2,'Congruence : côté-angle-côté',141,SD,function(V){return res(['AB = DE = '+V.a+' cm ; AC = DF = '+V.b+' cm','Â = D̂ = '+V.g+'° (angle compris)','Deux côtés et l’angle compris égaux','ABC et DEF sont congrus'],figCong(+V.a,+V.b,+V.g,+V.e))},{a:6,b:8,g:75},{a:3,b:9,g:50});
 /* L9 */
 M(9,1,'Centre de gravité',160,[sm('m','médiane AI (cm)',3,18,9)],function(V){var m=+V.m;return res(['AI = '+m+' cm est une médiane, G centre de gravité','AG = 2/3 de AI','AG = 2 × '+m+' / 3','AG = '+fr2(2*m,3)+' cm et GI = '+fr2(m,3)+' cm'],tri([470,340],[650,340],[540,240])+L(540,240,560,340,'var(--ta)',2)+pt(553.3,306.7,'G'))},{m:12},{m:15});
 M(9,2,'Médiatrice d’un segment',156,[sm('d','MA (cm)',2,15,6)],function(V){return res(['M est sur la médiatrice de [AB], MA = '+V.d+' cm','Tout point de la médiatrice est équidistant de A et B','MB = MA','MB = '+V.d+' cm'],L(480,330,640,330,ENC,2)+L(560,230,560,350,'var(--ta)',2)+L(480,330,560,250,GRIS,1.5)+L(640,330,560,250,GRIS,1.5)+pt(560,250,'M'))},{d:9},{d:13});
-M(9,3,'Bissectrice d’un angle',158,ANG,function(V){var a=+V.a;return res(['[Oz) est la bissectrice d’un angle de '+a+'°','Elle partage l’angle en deux angles égaux',a+'° / 2','Chaque angle mesure '+N(a/2)+'°'])},{a:84},{a:130});
+M(9,3,'Bissectrice d’un angle',158,ANG,function(V){var a=+V.a;return res(['[Oz) est la bissectrice d’un angle de '+a+'°','Elle partage l’angle en deux angles égaux',a+'° / 2','Chaque angle mesure '+N(a/2)+'°'],figBis(a,+V.e))},{a:84},{a:130});
 /* L10 */
-M(10,1,'Triangle isocèle',170,[sm('a','angle au sommet',20,140,40)],function(V){var a=+V.a;return res(['ABC isocèle en A, Â = '+a+'°','Les angles à la base sont égaux','(180° − '+a+'°) / 2','B̂ = Ĉ = '+N((180-a)/2)+'°'],tri([510,340],[610,340],[560,240],[[560,232,'A']]))},{a:100},{a:56});
+M(10,1,'Triangle isocèle',170,[sm('a','angle au sommet',20,140,40)],function(V){var a=+V.a;return res(['ABC isocèle en A, Â = '+a+'°','Les angles à la base sont égaux','(180° − '+a+'°) / 2','B̂ = Ĉ = '+N((180-a)/2)+'°'],(function(){var b=(180-a)/2,p=triAB(b,b),v=+V.e>=3?String(b).replace('.',',')+'°':'?';return polyg(p,['B','C','A'])+coin(p[2],p[0],p[1],22,GN,a+'°')+coin(p[0],p[1],p[2],24,RD,v)+coin(p[1],p[0],p[2],24,RD,v)})())},{a:100},{a:56});
 M(10,2,'Droite des milieux',176,[sm('c','BC (cm)',4,20,10)],function(V){var c=+V.c;return res(['I milieu de [AB], J milieu de [AC], BC = '+c+' cm','(IJ) // (BC)','IJ = BC / 2','IJ = '+N(c/2)+' cm'],tri([480,340],[650,340],[540,240])+L(510,290,595,290,'var(--ta)',2.5))},{c:14},{c:17});
 /* L11 */
 var TP=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15]],PY=[sm('k','triangle',0,4,0)];
@@ -705,7 +733,7 @@ M(11,2,'Calculer un côté de l’angle droit',183,PY,function(V){var t=TP[+V.k]
 M(11,3,'Problème : l’échelle',185,PY,function(V){var t=TP[+V.k];return res(['Échelle de '+t[2]+' m, pied à '+t[0]+' m du mur','Le mur et le sol sont perpendiculaires','h² = '+t[2]*t[2]+' − '+t[0]*t[0]+' = '+t[1]*t[1],'Hauteur atteinte : '+t[1]+' m'],L(600,230,600,345,ENC,4)+L(470,345,600,345,ENC,2)+L(540,345,600,250,'var(--ta)',3))},{k:4},{k:1});
 /* L12 */
 var PG=seg([[500,340],[620,340],[655,255],[535,255]]);
-M(12,1,'Angles d’un parallélogramme',189,ANG,function(V){var a=+V.a;return res(['ABCD parallélogramme, Â = '+a+'°','Angles opposés égaux, consécutifs supplémentaires','Ĉ = Â ; B̂ = 180° − '+a+'°','Ĉ = '+a+'° et B̂ = D̂ = '+(180-a)+'°'],PG)},{a:72},{a:115});
+M(12,1,'Angles d’un parallélogramme',189,ANG,function(V){var a=+V.a;return res(['ABCD parallélogramme, Â = '+a+'°','Angles opposés égaux, consécutifs supplémentaires','Ĉ = Â ; B̂ = 180° − '+a+'°','Ĉ = '+a+'° et B̂ = D̂ = '+(180-a)+'°'],figPara(a,+V.e))},{a:72},{a:115});
 M(12,2,'Diagonales d’un parallélogramme',191,[sm('a','AC (cm)',4,20,10),sm('b','BD (cm)',4,20,8)],function(V){var a=+V.a,b=+V.b;return res(['ABCD parallélogramme de centre O : AC = '+a+', BD = '+b,'Les diagonales se coupent en leur milieu','OA = AC / 2 ; OB = BD / 2','OA = '+N(a/2)+' cm ; OB = '+N(b/2)+' cm'],PG+L(500,340,655,255,'var(--ta)',1.5)+L(620,340,535,255,'var(--ta)',1.5))},{a:14,b:9},{a:19,b:12});
 /* L13 */
 var NT=[sm('a','note 1',0,20,12),sm('b','note 2',0,20,8),sm('c','note 3',0,20,16)];
