@@ -675,12 +675,12 @@ var AF=[sm('a','a',-5,5,2),sm('b','b',-6,6,1),sm('x','x',-5,5,3)];
 function ec(a,b){return 'y = '+N(a)+'x '+mx(b)}
 M(5,1,'Calculer une image',78,AF,function(V){var a=+V.a,b=+V.b,x=+V.x;return res([ec(a,b),'On remplace x par '+N(x),'y = '+N(a)+' × '+P(x)+' '+mx(b),'y = '+N(a*x+b)])},{a:-3,b:4,x:2},{a:4,b:-5,x:-3});
 M(5,2,'Taux de variation',82,AF,function(V){var a=+V.a,b=+V.b,x=+V.x,y=a*x+b,y2=a*(x+2)+b;return res(['A('+N(x)+' ; '+N(y)+')  B('+N(x+2)+' ; '+N(y2)+')','Taux = différence des y / différence des x','('+N(y2)+' − '+P(y)+') / 2','a = '+N(a)+(a>0?' : croissante':a<0?' : décroissante':' : constante')])},{a:-2,b:3,x:1},{a:5,b:0,x:-2});
-M(5,3,'Tracer une fonction affine',86,AF,function(V){var a=+V.a,b=+V.b;return res([ec(a,b),'x = 0 donne y = '+N(b),'x = 1 donne y = '+N(a+b),'La droite passe par ces deux points'],graphe2(function(t){return a*t+b}))},{a:-1,b:5,x:0},{a:3,b:-4,x:0});
+M(5,3,'Tracer une fonction affine',86,AF.slice(0,2),function(V){var a=+V.a,b=+V.b;return res([ec(a,b),'x = 0 donne y = '+N(b),'x = 1 donne y = '+N(a+b),'La droite passe par ces deux points'],graphe2(function(t){return a*t+b}))},{a:-1,b:5,x:0},{a:3,b:-4,x:0});
 /* L6 */
 var EQ=[sm('a','a',1,6,2),sm('b','b',1,6,3),sm('x','x',-6,6,3)];
 function yx(a,b,x){return res(['Point d’abscisse '+N(x)+' sur '+a+'x + '+b+'y = '+a*b,'J’isole y : y = ('+a*b+' − '+a+'x) / '+b,'y = ('+a*b+' − '+P(a*x)+') / '+b,'y = '+fr2(a*b-a*x,b)])}
 M(6,1,'Exprimer y en fonction de x',100,EQ,function(V){return yx(+V.a,+V.b,+V.x)},{a:3,b:4,x:-4},{a:5,b:2,x:6});
-M(6,2,'Tracer ax + by = c',103,EQ,function(V){var a=+V.a,b=+V.b;return res([a+'x + '+b+'y = '+a*b,'x = 0 donne y = '+a,'y = 0 donne x = '+b,'La droite coupe les axes en ces points'],graphe2(function(t){return a-a*t/b}))},{a:4,b:5,x:0},{a:6,b:3,x:0});
+M(6,2,'Tracer ax + by = c',103,EQ.slice(0,2),function(V){var a=+V.a,b=+V.b;return res([a+'x + '+b+'y = '+a*b,'x = 0 donne y = '+a,'y = 0 donne x = '+b,'La droite coupe les axes en ces points'],graphe2(function(t){return a-a*t/b}))},{a:4,b:5,x:0},{a:6,b:3,x:0});
 /* ===== figures d’angles : arc arrondi au sommet de chaque angle étudié ===== */
 var RD='#d9363e',BU='#2f6fd6',GN='#3f9b4f';
 function pA(x,y,r,d){return [x+r*Math.cos(d*Math.PI/180),y-r*Math.sin(d*Math.PI/180)]}
