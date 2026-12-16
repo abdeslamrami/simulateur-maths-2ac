@@ -448,7 +448,8 @@ function ah(x,y,dx,dy,col){var n=Math.hypot(dx,dy)||1;dx/=n;dy/=n;var c=Math.cos
 function saut(xa,xb,y,col,lab,up){var m=(xa+xb)/2,H=up?-38:38;if(Math.abs(xb-xa)<3)return '';
  return PA('M'+xa+' '+y+'Q'+m+' '+(y+2*H)+' '+xb+' '+y,col,3)+ah(xb,y,xb-m,-2*H,col)+(lab?T(m,y+H+(up?-8:20),lab,{b:1,f:col,s:14}):'')}
 /* lignes de calcul : n lignes affichées jusqu'à l'étape cur */
-function lignes(arr,cur,x,y,lh,o){o=o||{};var s='';arr.forEach(function(l,i){if(i>cur)return;var last=i===Math.min(cur,arr.length-1);s+=T(x,y+i*lh,l,{a:o.a||'start',s:o.s||18,b:last,f:last?'var(--ta)':'var(--tp)'})});return s}
+function lignes(arr,cur){var C_=['#2f6fd6','#8456c9','#e8871e','#3f9b4f','#d9363e','#0f9aa8'],s='',n=arr.length,g=n>4?Math.max(30,Math.floor(190/n)):47,h=g-7;arr.forEach(function(t,i){if(i>cur)return;var last=i===Math.min(cur,n-1),y=12+i*g,c=C_[i%6],len=String(t).length;
+ s+=R(24,y,632,h,'var(--bg)',last?c:'rgba(128,128,128,.35)',10,last?2.5:1)+R(32,y+9,6,h-18,c,'none',3,0)+T(50,y+h/2+6,t,{a:'start',s:len>66?13:len>54?15:17,b:last,f:last?c:'var(--tp)'})});return s}
 function stp(k,max,val){return{k:k,l:'Étape',min:0,max:max,val:0,step:1}}
 function barre(x,y,w,h,f){return R(x,y,Math.max(0,w),h,f||EAU,'none',3)}
 function chip(x,y,txt,col){var w=txt.length*9+18;return R(x-w/2,y-14,w,26,'var(--bg)',col||GRIS,13,1.5)+T(x,y+5,txt,{s:14,b:1,f:col||'var(--tp)'})}
@@ -464,7 +465,7 @@ function vi(o,f){o.vis=f;return o}
 /* helper: activité « pas à pas » pilotée par une fonction qui renvoie les lignes de calcul */
 function MAs(ch,n,page,title,desc,inp,txt,fn,o){o=o||{};var K=o.n||4;
  MAj(ch,n,page,title,desc,inp.concat([stp('e',K,K)]),txt,function(S,V,t){var r=fn(S,V,t),e=+V.e,l=r.l;if(r.svg)return r;
-  var s=cartes(l,e)+(r.vis?'<g id="zfig">'+r.vis+'</g>':'');
+  var s=lignes(l,e)+(r.vis?'<g id="zfig">'+r.vis+'</g>':'');
   return{svg:s,m:r.m||[['Résultat',e>=K?r.r:'?']],st:[e>=K?(r.ok||'Résultat : '+r.r):'Étape '+(e+1)+' sur '+(K+1)+' : avancez avec le curseur.',e>=K?'ok':'info']}},o.o)}
 function fr2(n,d){var g=gcd(Math.abs(n),Math.abs(d));n/=g;d/=g;if(d<0){n=-n;d=-d}return d===1?String(n<0?'−'+(-n):n):(n<0?'−':'')+Math.abs(n)+'/'+d}
 
@@ -521,7 +522,7 @@ var T2=[rc('E',169),rc('E',2),rc('B',81),rc('B',3),rc('S',144),rc('S',5),rc('M',
 function eq(w,a,t){var r=Math.sqrt(a),ok=r===Math.floor(r),s=ok?String(r):'√'+a;return [WHO[w]+' · '+(t||'x² = '+a),[t?t+' : côté x, x² = '+a:'Résoudre x² = '+a,a+' > 0 : x = √'+a+' ou x = −√'+a,ok?'√'+a+' = '+r+' car '+r+'² = '+a:'(√'+a+')² = '+a+' et (−√'+a+')² = '+a,t?'Une longueur est positive : côté = '+s+(/ m²/.test(t)?' m':' cm'):'Solutions : '+s+' et −'+s],a]}
 var T3=[eq('E',25),eq('E',19),eq('B',81),eq('B',37),eq('S',36),eq('S',31),eq('S',49),eq('S',47),eq('S',7,'Carré de 7 cm²'),eq('S',6,'Carré de 6 cm²'),eq('S',36,'Carré de 36 cm²'),eq('S',81,'Carré de 81 cm²'),eq('M',64),eq('M',29),eq('M',16),eq('M',17),eq('M',64,'Jardin carré de 64 m²'),eq('M',100,'Pièce carrée de 100 m²')];
 function task(n,page,title,desc,list,pre){MAs(1,n,page,title,desc,[sel('x','Exercice',list.map(function(x,i){return [String(i),x[0]]}))],pre+' § Lire.|Méthode.|Calculer. § Choisissez un exercice « Binôme ». § Choisissez un exercice « Seul » ou « Maison ». § Vérifiez à la dernière étape. § Je lis.|J’applique.|Je conclus.',
- function(S,V){var x=list[+V.x]||list[0],c=x[2]?Math.min(110,30+Math.sqrt(x[2])*9):0;return {l:x[1],r:x[1][3],vis:c?R(330-c/2,230,c,c,'rgba(55,138,221,.2)',ENC,0,2)+T(330,235+c/2,'aire '+f4(x[2]),{s:13,b:1})+T(330,246+c,'côté ?',{s:13}):''}},{n:3})}
+ function(S,V){var x=list[+V.x]||list[0],c=x[2]?Math.min(110,30+Math.sqrt(x[2])*9):0;return {l:x[1],r:x[1][3],vis:c?R(330-c/2,230,c,c,'rgba(55,138,221,.2)',ENC,0,2)+T(330,234+c/2,'aire '+f4(x[2]),{s:9,b:1,f:'#2f6fd6'})+L(330-c/2,238+c,330+c/2,238+c,'#d9363e',2)+pill(330,254+c,'côté = ?',RD,9):''}},{n:3})}
 task(1,8,'Puissance à exposant positif','aⁿ = a × a × … × a (n facteurs) ; a¹ = a ; a⁰ = 1 si a ≠ 0.',T1,'Écrire 5 + 5 + 5 et 3 × 3 × 3 × 3 plus simplement.');
 task(2,10,'La racine carrée','√a est le nombre positif dont le carré est a.',T2,'3² = 9 et 11² = 121 : quel nombre a pour carré 9 ?');
 task(3,12,'Résoudre x² = a (a > 0)','x² = a a deux solutions : √a et −√a.',T3,'Quel nombre positif a pour carré 64 ? 19 ?');
@@ -601,7 +602,7 @@ function graph(D,pt){var cx=340,cy=278,u=12,px=pt?pt[0]:0,py=pt?pt[1]:0,ox=Math.
  for(i=-11;i<=11;i++)s+=L(cx+i*12,206,cx+i*12,354,'rgba(128,128,128,.18)',1);for(i=-6;i<=6;i++)s+=L(202,cy+i*12,478,cy+i*12,'rgba(128,128,128,.18)',1);
  if(Y(0)>206&&Y(0)<354)s+=L(204,Y(0),476,Y(0),GRIS,1.8);if(X(0)>204&&X(0)<476)s+=L(X(0),208,X(0),352,GRIS,1.8);
  D.forEach(function(d,k){var pts=[],t,x,y;for(t=0;t<=280;t+=2){x=ox+(200+t-cx)/u;y=(d[2]-d[0]*x)/d[1];if(Y(y)>207&&Y(y)<353)pts.push((200+t)+' '+Y(y).toFixed(1))}if(pts.length>1)s+=P('M'+pts.join('L'),'none',k?OR:BL,3);s+=T(490,230+k*22,eqs(d[0],d[1],d[2]),{a:'start',s:14,b:1,f:k?OR:BL})});
- if(pt)s+=C(X(px),Y(py),6,VE,'#fff',2)+T(X(px)>350?X(px)-10:X(px)+10,Y(py)-8,'('+f(px)+' ; '+f(py)+')',{a:X(px)>350?'end':'start',s:14,b:1,f:VE});return s}
+ if(pt)s+=C(X(px),Y(py),6,VE,'#fff',2)+pill(X(px)+(X(px)>350?-46:46),Y(py)-18,'('+f(px)+' ; '+f(py)+')',VE,13);return s}
 G3=graph;OBJ3=obj;
 function deux(o1,o2,p1,p2){return obj(o1,230,262)+obj(o2,440,262)+T(230,330,p1,{s:17,b:1,f:BL})+T(440,330,p2,{s:17,b:1,f:OR})}
 var T1=[['B','4 stylos et 3 cahiers : 20 DH','stylo','cahier',4,3,20,'prix d’un stylo','prix d’un cahier'],['B','billets 50 DH et 10 DH : 1400 DH','billet','billet',50,10,1400,'billets adultes','billets enfants'],['S','70 exercices : 3 jours et 2 jours','cahier','cahier',3,2,70,'exercices/jour (élève 1)','exercices/jour (élève 2)'],['M','usine : 4 h et 3 h, total 60 h','boîte','boîte',4,3,60,'produits A','produits B']].map(function(d){return [d[0],d[1],[d[1],'x : '+d[7]+' ; y : '+d[8],'J’écris : '+d[4]+' × x + '+d[5]+' × y = '+d[6],'Équation : '+eqs(d[4],d[5],d[6])],deux(d[2],d[3],'x','y')]});
@@ -686,6 +687,7 @@ var RD='#d9363e',BU='#2f6fd6',GN='#3f9b4f';
 function pA(x,y,r,d){return [x+r*Math.cos(d*Math.PI/180),y-r*Math.sin(d*Math.PI/180)]}
 function ang(x,y,d1,d2,r,col,lab){var sw=((d2-d1)%360+360)%360,p=pA(x,y,r,d1),q=pA(x,y,r,d1+sw),m=pA(x,y,r+17,d1+sw/2);
  return '<path d="M'+x+' '+y+'L'+p[0]+' '+p[1]+'A'+r+' '+r+' 0 '+(sw>180?1:0)+' 0 '+q[0]+' '+q[1]+'Z" fill="'+col+'" opacity=".18"/><path d="M'+p[0]+' '+p[1]+'A'+r+' '+r+' 0 '+(sw>180?1:0)+' 0 '+q[0]+' '+q[1]+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>'+(lab?T(m[0],m[1]+4,lab,{s:13,b:1,f:col}):'')}
+function pill(x,y,t,col,sz){sz=sz||12;var w=String(t).length*sz*.62+12;return R(x-w/2,y-sz*.95,w,sz*1.55,'var(--bg)',col,sz*.5,1.5)+T(x,y+sz*.2,t,{s:sz,b:1,f:col})}
 function ln(a,b,c,w){return L(a[0],a[1],b[0],b[1],c||ENC,w||2)}
 function secantes(a,e){var o=[340,280],s=ln([190,280],[490,280])+ln(pA(340,280,105,a),pA(340,280,105,a+180));
  s+=ang(340,280,0,a,34,RD,a+'°');if(e>=1)s+=ang(340,280,180,180+a,34,RD,a+'°');if(e>=2)s+=ang(340,280,a,180,25,BU,(180-a)+'°')+ang(340,280,180+a,360,25,BU,(180-a)+'°');return s+C(340,280,4,ENC,'none',0)}
@@ -694,7 +696,7 @@ function paralleles(a,e){var y1=235,y2=335,dx=100/Math.tan(a*Math.PI/180),P1=[34
  s+=ang(P1[0],y1,180,180+a,28,RD,a+'°');if(e>=2)s+=ang(P2[0],y2,0,a,28,RD,e>=3?a+'°':'?');return s}
 function dirv(P,Q_){return Math.atan2(P[1]-Q_[1],Q_[0]-P[0])*180/Math.PI}
 function coin(P,Q_,R2,r,col,lab){var a=dirv(P,Q_),b=dirv(P,R2);if(((b-a)%360+360)%360>180){var t=a;a=b;b=t}return ang(P[0],P[1],a,b,r,col,lab)}
-function polyg(pts,noms){var s='<path d="M'+pts.map(function(p){return p[0]+' '+p[1]}).join('L')+'Z" fill="rgba(64,132,214,.16)"/>',c=[0,0];pts.forEach(function(p){c[0]+=p[0]/pts.length;c[1]+=p[1]/pts.length});pts.forEach(function(p,i){var q=pts[(i+1)%pts.length],dx=p[0]-c[0],dy=p[1]-c[1],l=Math.sqrt(dx*dx+dy*dy)||1;s+=ln(p,q,ENC,3)+C(p[0],p[1],3.5,ENC,'none',0);if(noms&&noms[i])s+=T(p[0]+dx/l*16,p[1]+dy/l*16+5,noms[i],{s:16,b:1})});return s}
+function polyg(pts,noms){var s='<path d="M'+pts.map(function(p){return p[0]+' '+p[1]}).join('L')+'Z" fill="rgba(64,132,214,.16)"/>',c=[0,0];pts.forEach(function(p){c[0]+=p[0]/pts.length;c[1]+=p[1]/pts.length});pts.forEach(function(p,i){var q=pts[(i+1)%pts.length],dx=p[0]-c[0],dy=p[1]-c[1],l=Math.sqrt(dx*dx+dy*dy)||1;s+=ln(p,q,ENC,3)+C(p[0],p[1],3.5,ENC,'none',0);if(noms&&noms[i])s+=T(p[0]+dx/l*12,p[1]+dy/l*12+4,noms[i],{s:11,b:1})});return s}
 function triAB(a,b){var t=Math.tan(a*Math.PI/180),u=Math.tan(b*Math.PI/180),ra=a*Math.PI/180,c=Math.sin(b*Math.PI/180)/Math.sin((a+b)*Math.PI/180),xc=c*Math.cos(ra),yc=c*Math.sin(ra),minx=Math.min(0,xc),maxx=Math.max(1,xc),k=Math.min(300/(maxx-minx),130/yc),x0=340-k*(minx+maxx)/2;
  return [[x0,350],[x0+k,350],[x0+k*xc,350-k*yc]]}
 function figTri(a,b,e,c3){var p=triAB(a,b);return polyg(p,['A','B','C'])+coin(p[0],p[1],p[2],24,RD,a+'°')+coin(p[1],p[0],p[2],24,BU,b+'°')+coin(p[2],p[0],p[1],20,GN,e>=3?c3:'?')}
@@ -705,8 +707,9 @@ function figPara(a,e){var h=120,d=h/Math.tan(a*Math.PI/180),w=200,x0=340-(w+d)/2
  [0,2,1,3].forEach(function(i,k){if(k===0||(k===1&&e>=2)||e>=3)s+=coin(p[i],p[(i+1)%4],p[(i+3)%4],22,i%2?BU:RD,v[i]+'°')});return s}
 function cote(a,b,t,c,dy){return T((a[0]+b[0])/2,(a[1]+b[1])/2+(dy||0),t,{s:13,b:1,f:c||BU})}
 function figMed(m){var B=[240,340],C_=[440,340],A=[300,340-m*11],I=[340,340],G=[A[0]+(I[0]-A[0])*2/3,A[1]+(I[1]-A[1])*2/3];return polyg([B,C_,A],['B','C','A'])+ln(A,I,RD,2.5)+C(I[0],I[1],4,RD,'none',0)+T(I[0],360,'I',{s:14,b:1})+C(G[0],G[1],5,GN,'none',0)+T(G[0]+15,G[1],'G',{s:14,b:1,f:GN})}
-function figMediatrice(d){var h=Math.sqrt(Math.max(.3,d*d-3.6))*14,A=[312,340],B=[368,340],M=[340,340-h];return ln(A,B,ENC,3)+ln([340,365],[340,M[1]-22],RD,2)+ln(A,M,BU,2.5)+ln(B,M,BU,2.5)+C(M[0],M[1],4,ENC,'none',0)+T(302,345,'A',{s:14,b:1})+T(378,345,'B',{s:14,b:1})+T(354,M[1]-4,'M',{s:14,b:1})+cote(A,M,d+' cm',BU)}
-function figMilieux(c){var w=c*16,A=[340-w*.15,200],B=[340-w/2,340],C_=[340+w/2,340],I=[(A[0]+B[0])/2,270],J=[(A[0]+C_[0])/2,270];return polyg([B,C_,A],['B','C','A'])+ln(I,J,RD,3)+C(I[0],270,4,RD,'none',0)+C(J[0],270,4,RD,'none',0)+T(I[0]-14,268,'I',{s:14,b:1})+T(J[0]+14,268,'J',{s:14,b:1})+T(340,358,'BC = '+c+' cm',{s:13,b:1,f:BU})+T((I[0]+J[0])/2,262,'IJ = '+String(c/2).replace('.',',')+' cm',{s:13,b:1,f:RD})}
+function figMediatrice(d){var h=Math.sqrt(Math.max(.3,d*d-3.6))*14,A=[312,340],B=[368,340],M=[340,340-h];return ln(A,B,ENC,3)+ln([340,368],[340,M[1]-22],RD,2)+ln(A,M,BU,2.5)+ln(B,M,BU,2.5)+C(M[0],M[1],4,ENC,'none',0)+T(300,345,'A',{s:11,b:1})+T(380,345,'B',{s:11,b:1})+T(354,M[1]-4,'M',{s:11,b:1})+pill(340,380,'MA = MB = '+d+' cm',BU,12)}
+function figMilieux(c){var w=c*16,A=[340-w*.15,200],B=[340-w/2,340],C_=[340+w/2,340],I=[(A[0]+B[0])/2,270],J=[(A[0]+C_[0])/2,270],m=String(c/2).replace('.',',');
+ return polyg([B,C_,A],['B','C','A'])+ln(I,J,RD,3.5)+C(I[0],270,4.5,RD,'none',0)+C(J[0],270,4.5,RD,'none',0)+T(I[0]-11,266,'I',{s:11,b:1})+T(J[0]+11,266,'J',{s:11,b:1})+pill(340,296,'IJ = '+m+' cm',RD,12)+pill(340,362,'BC = '+c+' cm',BU,12)}
 function figRect(a,b){var k=Math.min(260/b,140/a),A=[340-b*k/2,340],B=[A[0]+b*k,340],C_=[A[0],340-a*k];return polyg([A,B,C_],['A','B','C'])+'<path d="M'+(A[0]+14)+' 340v-14h-14" fill="none" stroke="'+ENC+'" stroke-width="2"/>'+cote(A,B,b+'',BU,17)+T(A[0]-16,(340+C_[1])/2,a+'',{s:13,b:1,f:GN})+T((B[0]+C_[0])/2+14,(B[1]+C_[1])/2-8,Math.sqrt(a*a+b*b)+'',{s:13,b:1,f:RD})}
 function figEchelle(t){var k=150/t[1],w=t[0]*k,x=420,i,s=R(x,175,34,172,'#c97b5a','#7a3f27',2,2)+L(180,347,520,347,ENC,3),P0=[x-w,347],P1=[x,197];
  for(i=188;i<347;i+=16)s+=L(x,i,x+34,i,'#7a3f27',1);for(var d=-7;d<=7;d+=14)s+=L(P0[0]+d,P0[1],P1[0]+d,P1[1],'#8a5a2b',4);for(i=1;i<10;i++){var px=P0[0]+w*i/10,py=347-150*i/10;s+=L(px-7,py,px+7,py,'#8a5a2b',3)}
@@ -1088,7 +1091,7 @@ document.addEventListener('fullscreenchange',function(){[60,400,1000].forEach(fu
 <script>
 /* agrandit chaque figure au maximum sous les cartes d’étapes */
 (function(){var v=document.getElementById('sim');function fit(){var g=v.querySelector('#zfig'),H=g?620:360;if(v.getAttribute('viewBox')!=='0 0 680 '+H)v.setAttribute('viewBox','0 0 680 '+H);
- if(!g||g.getAttribute('transform'))return;var b=g.getBBox();if(!b.width||!b.height)return;var k=Math.min(660/b.width,400/b.height);
+ if(!g||g.getAttribute('transform'))return;var b=g.getBBox();if(!b.width||!b.height)return;var k=Math.min(660/b.width,400/b.height,2.3);
  g.setAttribute('transform','translate('+(340-k*(b.x+b.width/2))+' '+(212+(400-k*b.height)/2-k*b.y)+') scale('+k+')')}
  new MutationObserver(fit).observe(v,{childList:true,subtree:true});fit()})();
 </script>
