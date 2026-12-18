@@ -265,7 +265,7 @@ svg text:not([style*="fill:#"]){stroke:var(--bg);stroke-width:3px;stroke-linejoi
 .hcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:hsl(var(--pc),62%,50%)}
 .hcard:nth-child(2){animation-delay:.05s}.hcard:nth-child(3){animation-delay:.1s}.hcard:nth-child(4){animation-delay:.15s}
 @keyframes cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hcard .hico{position:absolute;right:12px;top:10px;font-size:22px;opacity:.92;filter:saturate(1.1)}
+.hcard h3{padding-right:40px!important}.hcard .hico{color:var(--ta);font-weight:700;position:absolute;right:12px;top:10px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;opacity:.92;filter:saturate(1.1)}
 .hcard .hp{display:block;margin:8px 0 0}
 .hcard .hp .hbar{height:5px}
 .hcard .hp small{display:block;margin:3px 0 0;font-size:11px;color:var(--ts);font-weight:500}
@@ -1039,8 +1039,8 @@ function seen(){try{return JSON.parse(localStorage.getItem(PFX+'-seen')||'{}')}c
 function mark(id){if(!id)return;var s=seen();if(!s[id]){s[id]=1;try{localStorage.setItem(PFX+'-seen',JSON.stringify(s))}catch(e){}}}
 function curHash(){return decodeURIComponent((location.hash||'').replace(/^#/,''))}
 function isAct(id){return ACT.some(function(a){return a.id===id})||EXO.some(function(a){return a.id===id})}
-var ICO=[[/^entiers/,'🔢'],[/^fractions/,'🍰'],[/^décimaux/,'🔟'],[/nombres négatifs/,'🌡️'],[/addition et soustraction/,'➕'],[/multiplication et division/,'✖️'],[/opérations sur les expressions/,'🧮'],[/expressions littérales/,'🔤'],[/équation/,'⚖️'],[/géométrie plane/,'📐'],[/isométrie/,'🪞'],[/solides/,'🧊'],[/plans et droites/,'📏'],[/volumes/,'📦'],[/fonction/,'📈'],[/statistique|probabilité/,'📊']];
-function icon(t){t=t.toLowerCase();for(var i=0;i<ICO.length;i++)if(ICO[i][0].test(t))return ICO[i][1];return '➗'}
+var ICO=[[/relatifs/,'🌡️'],[/puissance|racine/,'√'],[/polyn/,'🧮'],[/syst/,'⚖️'],[/^angles/,'∠'],[/congruence/,'👯'],[/droites remarquables/,'📏'],[/triangles particuliers/,'🔺'],[/pythagore/,'📐'],[/quadrilat/,'🟦'],[/^entiers/,'🔢'],[/^fractions/,'🍰'],[/^décimaux/,'🔟'],[/nombres négatifs/,'🌡️'],[/addition et soustraction/,'➕'],[/multiplication et division/,'✖️'],[/opérations sur les expressions/,'🧮'],[/expressions littérales/,'🔤'],[/équation/,'⚖️'],[/géométrie plane/,'📐'],[/isométrie/,'🪞'],[/solides/,'🧊'],[/plans et droites/,'📏'],[/volumes/,'📦'],[/fonction/,'📈'],[/statistique|probabilité/,'📊']];
+function icon(t){t=t.toLowerCase();for(var i=0;i<ICO.length;i++)if(ICO[i][0].test(t))return ICO[i][1];return '📘'}
 function qdone(n){try{return !!localStorage.getItem(PFX+'-q2-'+n)}catch(e){return false}}
 function bar(p){return '<span class="hbar"><i style="width:'+Math.round(p*100)+'%"></i></span>'}
 function decoHome(){var h=$('home');if(!h||h.style.display==='none')return;var sn=seen(),totA=ACT.length,doneA=ACT.filter(function(a){return sn[a.id]}).length,qd=CH.filter(function(c){return qdone(c.n)}).length;
@@ -1109,4 +1109,7 @@ new MutationObserver(fit).observe(v,{childList:true,subtree:true});
 new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 window.addEventListener('resize',fit);fit()})();
 </script>
+<style>/* énoncé en haut : un peu plus grand */
+#pdesc{font-size:18px;line-height:1.45}
+html.tab #pdesc{font-size:clamp(19px,1.9vw,30px)!important;line-height:1.3!important}</style>
 </body></html>
