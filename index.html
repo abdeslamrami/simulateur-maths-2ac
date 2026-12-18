@@ -13,7 +13,7 @@ button,select{font:inherit;font-size:14px;color:var(--tp);background:transparent
 select{padding:7px 8px}
 .seg,.tg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .seg button.on,.tg button.on{background:var(--ba);color:var(--ta);border-color:var(--boa)}
-.desc{font-size:13px;color:var(--ts);margin:0 0 12px}#pdesc{white-space:pre-line}
+.desc{font-size:16px;color:var(--ts);margin:0 0 12px}#pdesc{white-space:pre-line}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 8px}
 .ctl label{font-size:13px;color:var(--ts);display:block;margin-bottom:4px}
 .ctl input[type=range]{width:100%}
@@ -290,7 +290,7 @@ html.tab #proj.xo .pgrid{max-width:none!important;display:block!important}html.t
 html.tab #proj.xo .pgrid{display:flex!important;flex-direction:column;justify-content:center;align-items:center}html.tab #proj.xo .pr{margin:auto}html.tab #proj.xo .c-fiche{margin-bottom:0}
 html.tab #pdesc{left:12px;right:calc(342px + 12px);padding:8px 6px;max-height:none}html.tab #proj.xo #pdesc{left:0;right:150px;padding:8px 18px}@media(max-width:900px){html.tab #pdesc{right:150px}}
 html.tab #pdesc{padding-top:26px!important;padding-bottom:12px}html.tab #proj.xo #pdesc{padding-top:26px!important}
-html{--fs:1.06}html.tab{--fs:1.22}
+html{--fs:1.06}html.tab{--fs:1.42}
 html.pres #proj.xo #pdesc,html.pres #proj.xf #pdesc{display:block!important;font-size:clamp(24px,2.4vw,34px)!important;line-height:1.5;margin:26px auto 16px;max-width:1100px;width:auto}html.pres .qq h3{font-size:clamp(22px,2.2vw,30px)}html.pres .qq label{font-size:clamp(18px,1.8vw,24px);padding:12px 14px}html.pres #quiz{max-width:1100px;margin:0 auto}
 html.pres #proj.xf #pdesc{font-size:clamp(16px,1.45vw,21px)!important;line-height:1.4;margin:10px 0 8px;max-width:none}html.pres #proj.xf .pgrid{gap:12px}html.pres #proj.xf #sim{max-height:calc(100vh - 250px)}html.pres #proj.xf #sim svg{max-height:calc(100vh - 290px)}html.pres #proj.xf .c-fiche{font-size:clamp(16px,1.3vw,19px)}
 </style>
@@ -685,7 +685,7 @@ M(6,2,'Tracer ax + by = c',103,EQ.slice(0,2),function(V){var a=+V.a,b=+V.b;retur
 /* ===== figures d’angles : arc arrondi au sommet de chaque angle étudié ===== */
 var RD='#d9363e',BU='#2f6fd6',GN='#3f9b4f';
 function pA(x,y,r,d){return [x+r*Math.cos(d*Math.PI/180),y-r*Math.sin(d*Math.PI/180)]}
-function ang(x,y,d1,d2,r,col,lab){var sw=((d2-d1)%360+360)%360,p=pA(x,y,r,d1),q=pA(x,y,r,d1+sw),m=pA(x,y,r+17,d1+sw/2);
+function ang(x,y,d1,d2,r,col,lab,ls){var sw=((d2-d1)%360+360)%360,p=pA(x,y,r,d1),q=pA(x,y,r,d1+sw),m=pA(x,y,r+(ls||(sw<35?30:17)),d1+sw/2);
  return '<path d="M'+x+' '+y+'L'+p[0]+' '+p[1]+'A'+r+' '+r+' 0 '+(sw>180?1:0)+' 0 '+q[0]+' '+q[1]+'Z" fill="'+col+'" opacity=".18"/><path d="M'+p[0]+' '+p[1]+'A'+r+' '+r+' 0 '+(sw>180?1:0)+' 0 '+q[0]+' '+q[1]+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>'+(lab?T(m[0],m[1]+4,lab,{s:13,b:1,f:col}):'')}
 function pill(x,y,t,col,sz){sz=sz||12;var w=String(t).length*sz*.62+12;return R(x-w/2,y-sz*.95,w,sz*1.55,'var(--bg)',col,sz*.5,1.5)+T(x,y+sz*.2,t,{s:sz,b:1,f:col})}
 function ln(a,b,c,w){return L(a[0],a[1],b[0],b[1],c||ENC,w||2)}
@@ -702,7 +702,7 @@ function triAB(a,b){var t=Math.tan(a*Math.PI/180),u=Math.tan(b*Math.PI/180),ra=a
 function figTri(a,b,e,c3){var p=triAB(a,b);return polyg(p,['A','B','C'])+coin(p[0],p[1],p[2],24,RD,a+'°')+coin(p[1],p[0],p[2],24,BU,b+'°')+coin(p[2],p[0],p[1],20,GN,e>=3?c3:'?')}
 function figBis(a,e){var o=[340-120*Math.cos(a*Math.PI/360),290+0],O_=[260,340],s=ln(O_,pA(260,340,190,0))+ln(O_,pA(260,340,150,a));
  if(e<1)return s+ang(260,340,0,a,44,RD,a+'°')+T(248,358,'O',{s:15,b:1});s+=ln(O_,pA(260,340,180,a/2),'var(--ta)',2.5)+T(pA(260,340,194,a/2)[0],pA(260,340,194,a/2)[1],'z',{s:16,b:1});
- var v=e>=3?String(a/2).replace('.',',')+'°':'?';return s+ang(260,340,0,a/2,56,RD,v)+ang(260,340,a/2,a,48,RD,v)+T(248,358,'O',{s:15,b:1})}
+ var v=e>=3?String(a/2).replace('.',',')+'°':'?';return s+ang(260,340,0,a/2,56,RD,v,a<45?26:0)+ang(260,340,a/2,a,48,RD,v,a<45?70:0)+T(248,358,'O',{s:15,b:1})}
 function figPara(a,e){var h=120,d=h/Math.tan(a*Math.PI/180),w=200,x0=340-(w+d)/2,p=[[x0,345],[x0+w,345],[x0+w+d,345-h],[x0+d,345-h]],s=polyg(p,['A','B','C','D']),v=[a,180-a,a,180-a];
  [0,2,1,3].forEach(function(i,k){if(k===0||(k===1&&e>=2)||e>=3)s+=coin(p[i],p[(i+1)%4],p[(i+3)%4],22,i%2?BU:RD,v[i]+'°')});return s}
 function cote(a,b,t,c,dy){return T((a[0]+b[0])/2,(a[1]+b[1])/2+(dy||0),t,{s:13,b:1,f:c||BU})}
@@ -735,7 +735,7 @@ M(9,1,'Centre de gravité',160,[sm('m','médiane AI (cm)',3,18,9)],function(V){v
 M(9,2,'Médiatrice d’un segment',156,[sm('d','MA (cm)',2,15,6)],function(V){return res(['M est sur la médiatrice de [AB], MA = '+V.d+' cm','Tout point de la médiatrice est équidistant de A et B','MB = MA','MB = '+V.d+' cm'],figMediatrice(+V.d))},{d:9},{d:13});
 M(9,3,'Bissectrice d’un angle',158,ANG,function(V){var a=+V.a;return res(['[Oz) est la bissectrice d’un angle de '+a+'°','Elle partage l’angle en deux angles égaux',a+'° / 2','Chaque angle mesure '+N(a/2)+'°'],figBis(a,+V.e))},{a:84},{a:130});
 /* L10 */
-M(10,1,'Triangle isocèle',170,[sm('a','angle au sommet',20,140,40)],function(V){var a=+V.a;return res(['ABC isocèle en A, Â = '+a+'°','Les angles à la base sont égaux','(180° − '+a+'°) / 2','B̂ = Ĉ = '+N((180-a)/2)+'°'],(function(){var b=(180-a)/2,p=triAB(b,b),v=+V.e>=3?String(b).replace('.',',')+'°':'?';return polyg(p,['B','C','A'])+coin(p[2],p[0],p[1],22,GN,a+'°')+coin(p[0],p[1],p[2],24,RD,v)+coin(p[1],p[0],p[2],24,RD,v)})())},{a:100},{a:56});
+M(10,1,'Triangle isocèle',170,[sm('a','angle au sommet',20,140,40)],function(V){var a=+V.a;return res(['ABC isocèle en A, Â = '+a+'°','Les angles à la base sont égaux','(180° − '+a+'°) / 2','B̂ = Ĉ = '+N((180-a)/2)+'°'],(function(){var b=(180-a)/2,p=triAB(b,b),v=+V.e>=3?String(b).replace('.',',')+'°':'?';return polyg(p,['B','C','A'])+coin(p[2],p[0],p[1],22,GN,a+'°')+(a<60?coin(p[0],p[1],p[2],24,RD,'')+coin(p[1],p[0],p[2],24,RD,'')+T(p[0][0]-30,p[0][1]-8,v,{s:13,b:1,f:RD})+T(p[1][0]+30,p[1][1]-8,v,{s:13,b:1,f:RD}):coin(p[0],p[1],p[2],24,RD,v)+coin(p[1],p[0],p[2],24,RD,v))})())},{a:100},{a:56});
 M(10,2,'Droite des milieux',176,[sm('c','BC (cm)',4,20,10)],function(V){var c=+V.c;return res(['I milieu de [AB], J milieu de [AC], BC = '+c+' cm','(IJ) // (BC)','IJ = BC / 2','IJ = '+N(c/2)+' cm'],figMilieux(c))},{c:14},{c:17});
 /* L11 */
 var TP=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15]],PY=[sm('k','triangle',0,4,0)];
@@ -1088,7 +1088,7 @@ document.addEventListener('fullscreenchange',function(){[60,400,1000].forEach(fu
  requestAnimationFrame(function(){b.style.transform='';window.dispatchEvent(new Event('resize'))})},ms)})});
 </script>
 <style>#zfig line,#zfig path,#zfig rect,#zfig circle{vector-effect:non-scaling-stroke}
-html.tab #pdesc{font-size:clamp(12px,1.05vw,16px)!important;line-height:1.15!important;padding-top:20px!important;padding-bottom:4px!important}
+html.tab #pdesc{font-size:clamp(16px,1.5vw,24px)!important;line-height:1.25!important;padding-top:20px!important;padding-bottom:4px!important}
 html.tab #sim{height:calc(100vh - var(--tabtop,52px) - 64px)!important}
 html.tab .hero,html.tab main>h1,html.tab #home{display:none!important}</style>
 <script>
