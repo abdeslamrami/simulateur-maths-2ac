@@ -588,9 +588,9 @@ function f(x){var d=1;while(d<1000&&Math.abs(x*d-Math.round(x*d))>1e-7)d++;retur
 function eqs(a,b,c){function k(v,n,first){return (v<0?(first?'−':' − '):(first?'':' + '))+(Math.abs(v)===1?'':Math.abs(v))+n}return k(a,'x',1)+k(b,'y')+' = '+f(c)}
 function P(d,fl,st,w){return '<path d="'+d+'" fill="'+(fl||'none')+'" stroke="'+(st||'#333')+'" stroke-width="'+(w===undefined?1.5:w)+'" stroke-linejoin="round" stroke-linecap="round"/>'}
 /* objets dessinés : [nom, x, y] */
-function obj(n,x,y){var s;
+function obj(n,x,y,c){var s;
  if(n==='stylo')s=P('M-4 -34H4V18L0 30L-4 18Z',BL)+P('M-4 18L0 30L4 18Z','#e9c9a0')+P('M-4 -42H4V-34H-4Z','#24406b')+P('M5 -38V-12','none','#24406b',2.5);
- else if(n==='cahier')s=P('M-24 -34H22V30H-24Z',OR)+P('M-16 -22H14V-6H-16Z','#fff')+P('M-30 -26H-19M-30 -12H-19M-30 2H-19M-30 16H-19','none','#555',2.5);
+ else if(n==='cahier')s=P('M-24 -34H22V30H-24Z',c||OR)+P('M-16 -22H14V-6H-16Z','#fff')+P('M-30 -26H-19M-30 -12H-19M-30 2H-19M-30 16H-19','none','#555',2.5);
  else if(n==='gomme')s=P('M-28 -8L-14 -20H30L16 -8Z','#f6a6b8')+P('M-28 -8H16V14H-28Z','#ee7f9a')+P('M16 -8L30 -20V2L16 14Z','#d96482')+P('M-12 -8V14','none','#fff',8);
  else if(n==='règle'){s=P('M-42 -10H42V12H-42Z','#f2d36b');for(var i=-36;i<=36;i+=8)s+=P('M'+i+' -10V'+(i%16?-4:0),'none','#6b5310',1.2)}
  else if(n==='billet'){s=P('M-36 -20H36V-6Q28 0 36 6V20H-36V6Q-28 0 -36 -6Z','#cfe3ff')+P('M14 -18V18','none','#4a6fa5',1)+P('M-24 -6H6M-24 6H0','none','#4a6fa5',3)}
@@ -661,8 +661,8 @@ task(3,7,58,'Élimination directe',S(0,[['B',3,-1,4,-2,1,-3],['B',3,-5,7,3,2,14]
 task(3,8,60,'Élimination par combinaison',S(0,[['B',5,-2,-16,3,1,-3],['B',2,-3,-5,3,2,12],['S',1,-4,1,-2,1,-9],['S',3,-5,-3,2,-1,5],['M',1,-5,6,3,-1,4],['M',3,-15,6,3,-1,20],['M',1,-5,6,15,-5,20]]));
 task(3,9,62,'Coefficients fractionnaires',S(1,[['B',3/2,-1/2,0,-1/5,2/5,1],['B',2/3,-1,3,1/6,-1/2,1],['S',5/2,-1/3,19/6,1/2,1/3,-1/6],['M',1/2,1/5,-1/10,1/3,1/2,-5/6],['M',1/2,-1/3,1/6,1/5,1/2,-1/10]]));
 task(3,10,64,'Coefficients décimaux',S(2,[['B',1.5,-.3,3.3,-.6,.4,.8],['B',1,-.7,1.6,1.5,-1,2.5],['S',2.4,.3,.6,-.2,.1,-.8],['S',4.5,-1.5,6,1,.5,3],['S',1,-.2,1.5,-1.5,3,5],['M',2.5,-.2,1.5,-.6,.3,.5],['M',5,-2,15,-6,3,50],['M',.5,-.2,1.5,-.6,.3,.5]]));
-function P2(w,titre,l2,l3,rep,o){return [w,titre,[titre,l2,l3,rep],OBJ3(o,260,280)+OBJ3(o,420,280)]}
-task(3,11,67,'Problèmes et systèmes',[P2('B','11 cahiers à 50 DH et 70 DH : 690 DH','x + y = 11  et  50x + 70y = 690','20y = 690 − 550 = 140','4 rouges (50 DH) et 7 bleus (70 DH)','cahier'),P2('M','3 cahiers + 1 stylo : 57 DH ; 5 + 3 : 107 DH','3x + y = 57  et  5x + 3y = 107','9x + 3y = 171, donc 4x = 64','Cahier : 16 DH ; stylo : 9 DH','stylo')]);
+function P2(w,titre,l2,l3,rep,o){return [w,titre,[titre,l2,l3,rep],OBJ3(o[0],260,280,o[2])+OBJ3(o[1],420,280,o[3])]}
+task(3,11,67,'Problèmes et systèmes',[P2('B','11 cahiers à 50 DH et 70 DH : 690 DH','x + y = 11  et  50x + 70y = 690','20y = 690 − 550 = 140','4 rouges (50 DH) et 7 bleus (70 DH)',['cahier','cahier','#d9363e','#2f6fd6']),P2('M','3 cahiers + 1 stylo : 57 DH ; 5 + 3 : 107 DH','3x + y = 57  et  5x + 3y = 107','9x + 3y = 171, donc 4x = 64','Cahier : 16 DH ; stylo : 9 DH',['cahier','stylo'])]);
 task(4,1,69,'Reconnaître la proportionnalité inverse',[tb('B','5 ouvriers creusent une fosse en 12 h',60,[5,6,10,15,30]),tb('B','60 cahiers partagés entre x élèves',60,[1,5,10,15,30]),tb('S','4 ouvriers construisent un mur en 12 jours',48,[1,2,3,4,6]),tb('M','48 bonbons partagés entre x élèves',48,[1,2,3,4,6])]);
 task(4,2,71,'La fonction y = a / x',[18,-24,36,-42].map(function(k,i){return tb(['B','B','S','M'][i],'Tableau '+(i+1)+' : quelle fonction ?',k,[-3,-2,-1,1,2,3])}));
 task(4,3,73,'Tracer le graphe de y = a / x',[[8,'B'],[-8,'B'],[6,'S'],[-6,'S'],[18,'M'],[-18,'M']].map(function(a){return hyp(a[1],a[0])}));
