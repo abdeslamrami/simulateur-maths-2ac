@@ -449,7 +449,7 @@ function saut(xa,xb,y,col,lab,up){var m=(xa+xb)/2,H=up?-38:38;if(Math.abs(xb-xa)
  return PA('M'+xa+' '+y+'Q'+m+' '+(y+2*H)+' '+xb+' '+y,col,3)+ah(xb,y,xb-m,-2*H,col)+(lab?T(m,y+H+(up?-8:20),lab,{b:1,f:col,s:14}):'')}
 /* lignes de calcul : n lignes affichées jusqu'à l'étape cur */
 function lignes(arr,cur){var C_=['#2f6fd6','#8456c9','#e8871e','#3f9b4f','#d9363e','#0f9aa8'],s='',n=arr.length,g=n>4?Math.max(30,Math.floor(190/n)):47,h=g-7;arr.forEach(function(t,i){if(i>cur)return;var last=i===Math.min(cur,n-1),y=12+i*g,c=C_[i%6],len=String(t).length;
- s+=R(24,y,632,h,'var(--bg)',last?c:'rgba(128,128,128,.35)',10,last?2.5:1)+R(32,y+9,6,h-18,c,'none',3,0)+T(50,y+h/2+6,t,{a:'start',s:Math.max(9,Math.min(len>66?13:len>54?15:17,Math.floor(585/(len*.56*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||1))))),b:last,f:last?c:'var(--tp)'})});return '<g id="zcards" data-h="'+(12+n*g)+'">'+s+'</g>'}
+ s+=R(24,y,632,h,'var(--bg)',last?c:'rgba(128,128,128,.35)',10,last?2.5:1)+R(32,y+9,6,h-18,c,'none',3,0)+T(50,y+h/2+6,t,{a:'start',s:Math.max(9,Math.min(len>66?13:len>54?15:17,Math.floor(545/(len*.56*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||1))))),b:last,f:last?c:'var(--tp)'})});return '<g id="zcards" data-h="'+(12+n*g)+'">'+s+'</g>'}
 function stp(k,max,val){return{k:k,l:'Étape',min:0,max:max,val:0,step:1}}
 function barre(x,y,w,h,f){return R(x,y,Math.max(0,w),h,f||EAU,'none',3)}
 function chip(x,y,txt,col){var w=txt.length*9+18;return R(x-w/2,y-14,w,26,'var(--bg)',col||GRIS,13,1.5)+T(x,y+5,txt,{s:14,b:1,f:col||'var(--tp)'})}
@@ -679,7 +679,7 @@ M(5,2,'Taux de variation',82,AF,function(V){var a=+V.a,b=+V.b,x=+V.x,y=a*x+b,y2=
 M(5,3,'Tracer une fonction affine',86,AF.slice(0,2),function(V){var a=+V.a,b=+V.b;return res([ec(a,b),'x = 0 donne y = '+N(b),'x = 1 donne y = '+N(a+b),'La droite passe par ces deux points'],graphe2(function(t){return a*t+b}))},{a:-1,b:5,x:0},{a:3,b:-4,x:0});
 /* L6 */
 var EQ=[sm('a','a',1,6,2),sm('b','b',1,6,3),sm('x','x',-6,6,3)];
-function yx(a,b,x){return res(['Point d’abscisse '+N(x)+' sur '+a+'x + '+b+'y = '+a*b,'J’isole y : y = ('+a*b+' − '+a+'x) / '+b,'y = ('+a*b+' − '+P(a*x)+') / '+b,'y = '+fr2(a*b-a*x,b)])}
+function yx(a,b,x){return res(['Point d’abscisse '+N(x)+' sur '+a+'x + '+b+'y = '+a*b,'J’isole y : y = ('+a*b+' − '+a+'x) / '+b,'Je remplace x par '+N(x)+' : y = ('+a*b+' − '+P(a*x)+') / '+b,'y = '+fr2(a*b-a*x,b)])}
 M(6,1,'Exprimer y en fonction de x',100,EQ,function(V){return yx(+V.a,+V.b,+V.x)},{a:3,b:4,x:-4},{a:5,b:2,x:6});
 M(6,2,'Tracer ax + by = c',103,EQ.slice(0,2),function(V){var a=+V.a,b=+V.b;return res([a+'x + '+b+'y = '+a*b,'x = 0 donne y = '+a,'y = 0 donne x = '+b,'La droite coupe les axes en ces points'],graphe2(function(t){return a-a*t/b}))},{a:4,b:5,x:0},{a:6,b:3,x:0});
 /* ===== figures d’angles : arc arrondi au sommet de chaque angle étudié ===== */
