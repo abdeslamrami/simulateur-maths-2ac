@@ -605,7 +605,7 @@ function graph(D,pt){var cx=340,cy=278,u=12,px=pt?pt[0]:0,py=pt?pt[1]:0,ox=Math.
  D.forEach(function(d,k){var pts=[],t,x,y;for(t=0;t<=280;t+=2){x=ox+(200+t-cx)/u;y=(d[2]-d[0]*x)/d[1];if(Y(y)>207&&Y(y)<353)pts.push((200+t)+' '+Y(y).toFixed(1))}if(pts.length>1)s+=P('M'+pts.join('L'),'none',k?OR:BL,3);s+=T(490,230+k*22,eqs(d[0],d[1],d[2]),{a:'start',s:14,b:1,f:k?OR:BL})});
  if(pt)s+=C(X(px),Y(py),6,VE,'#fff',2)+pill(X(px)+(X(px)>350?-46:46),Y(py)-18,'('+f(px)+' ; '+f(py)+')',VE,13);return s}
 G3=graph;OBJ3=obj;
-function deux(o1,o2,p1,p2){return obj(o1,230,262)+obj(o2,440,262)+T(230,330,p1,{s:17,b:1,f:BL})+T(440,330,p2,{s:17,b:1,f:OR})}
+function deux(o1,o2,p1,p2){var z=Math.max(9,Math.min(17,Math.floor(195/(Math.max(p1.length,p2.length)*.58*KFS()))));return obj(o1,230,262)+obj(o2,440,262)+T(230,330,p1,{s:z,b:1,f:BL})+T(440,330,p2,{s:z,b:1,f:OR})}
 var T1=[['B','4 stylos et 3 cahiers : 20 DH','stylo','cahier',4,3,20,'prix d’un stylo','prix d’un cahier'],['B','billets 50 DH et 10 DH : 1400 DH','billet','billet',50,10,1400,'billets adultes','billets enfants'],['S','70 exercices : 3 jours et 2 jours','cahier','cahier',3,2,70,'exercices/jour (élève 1)','exercices/jour (élève 2)'],['M','usine : 4 h et 3 h, total 60 h','boîte','boîte',4,3,60,'produits A','produits B']].map(function(d){return [d[0],d[1],[d[1],'x : '+d[7]+' ; y : '+d[8],'J’écris : '+d[4]+' × x + '+d[5]+' × y = '+d[6],'Équation : '+eqs(d[4],d[5],d[6])],deux(d[2],d[3],'x','y')]});
 function val(w,a,b,c,n,d){d=d||1;var x=n/d,y=(c-a*x)/b;return [w,eqs(a,b,c)+', x = '+fr2(n,d),['Calculer y pour x = '+fr2(n,d)+' dans '+eqs(a,b,c),'Je remplace : '+a+' × ('+fr2(n,d)+') + '+b+'y = '+c,b+'y = '+f(c-a*x),'y = '+fr2(c*d-a*n,b*d)],graph([[a,b,c]],[x,y])]}
 var T2=[val('B',1,2,12,4),val('B',2,3,14,1),val('S',1,1,11,1),val('S',1,1,11,-2),val('M',2,3,18,0),val('M',2,3,18,1),val('M',2,3,18,-9),val('M',2,3,18,-1,4)];
@@ -710,15 +710,15 @@ function cote(a,b,t,c,dy){return T((a[0]+b[0])/2,(a[1]+b[1])/2+(dy||0),t,{s:13,b
 function figMed(m){var B=[240,340],C_=[440,340],A=[300,340-m*11],I=[340,340],G=[A[0]+(I[0]-A[0])*2/3,A[1]+(I[1]-A[1])*2/3];return polyg([B,C_,A],['B','C','A'])+ln(A,I,RD,2.5)+C(I[0],I[1],4,RD,'none',0)+T(I[0],360,'I',{s:14,b:1})+C(G[0],G[1],5,GN,'none',0)+T(G[0]+15,G[1],'G',{s:14,b:1,f:GN})}
 function figMediatrice(d){var h=Math.sqrt(Math.max(.3,d*d-3.6))*14,A=[312,340],B=[368,340],M=[340,340-h];return ln(A,B,ENC,3)+ln([340,368],[340,M[1]-22],RD,2)+ln(A,M,BU,2.5)+ln(B,M,BU,2.5)+C(M[0],M[1],4,ENC,'none',0)+T(300,345,'A',{s:11,b:1})+T(380,345,'B',{s:11,b:1})+T(354,M[1]-4,'M',{s:11,b:1})+pill(340,380,'MA = MB = '+d+' cm',BU,12)}
 function figMilieux(c){var w=c*16,A=[340-w*.15,200],B=[340-w/2,340],C_=[340+w/2,340],I=[(A[0]+B[0])/2,270],J=[(A[0]+C_[0])/2,270],m=String(c/2).replace('.',',');
- return polyg([B,C_,A],['B','C','A'])+ln(I,J,RD,3.5)+C(I[0],270,4.5,RD,'none',0)+C(J[0],270,4.5,RD,'none',0)+T(I[0]-11,266,'I',{s:11,b:1})+T(J[0]+11,266,'J',{s:11,b:1})+pill(340,296,'IJ = '+m+' cm',RD,12)+pill(340,362,'BC = '+c+' cm',BU,12)}
+ return polyg([B,C_,A],['B','C','A'])+ln(I,J,RD,3.5)+C(I[0],270,4.5,RD,'none',0)+C(J[0],270,4.5,RD,'none',0)+T(I[0]-11,266,'I',{s:11,b:1})+T(J[0]+11,266,'J',{s:11,b:1})+pill(340,296,'IJ = '+m+' cm',RD,12)+(c<10?pill(C_[0]+100,338,'BC = '+c+' cm',BU,12):pill(340,362,'BC = '+c+' cm',BU,12))}
 function figRect(a,b){var k=Math.min(260/b,140/a),A=[340-b*k/2,340],B=[A[0]+b*k,340],C_=[A[0],340-a*k];return polyg([A,B,C_],['A','B','C'])+'<path d="M'+(A[0]+14)+' 340v-14h-14" fill="none" stroke="'+ENC+'" stroke-width="2"/>'+cote(A,B,b+'',BU,17)+T(A[0]-16,(340+C_[1])/2,a+'',{s:13,b:1,f:GN})+T((B[0]+C_[0])/2+14,(B[1]+C_[1])/2-8,Math.sqrt(a*a+b*b)+'',{s:13,b:1,f:RD})}
 function figEchelle(t){var k=150/t[1],w=t[0]*k,x=420,i,s=R(x,175,34,172,'#c97b5a','#7a3f27',2,2)+L(180,347,520,347,ENC,3),P0=[x-w,347],P1=[x,197];
  for(i=188;i<347;i+=16)s+=L(x,i,x+34,i,'#7a3f27',1);for(var d=-7;d<=7;d+=14)s+=L(P0[0]+d,P0[1],P1[0]+d,P1[1],'#8a5a2b',4);for(i=1;i<10;i++){var px=P0[0]+w*i/10,py=347-150*i/10;s+=L(px-7,py,px+7,py,'#8a5a2b',3)}
  return s+T((P0[0]+x)/2,364,t[0]+' m',{s:14,b:1,f:BU})+T(x+52,275,t[1]+' m',{s:14,b:1,f:RD})+T((P0[0]+x)/2-28,262,t[2]+' m',{s:14,b:1,f:GN})}
-function figDiag(a,b){var k=10,O=[340,270],A=[O[0]-a*k/2,O[1]],C_=[O[0]+a*k/2,O[1]],B=[O[0]+b*k/4,O[1]-b*k*.433],D=[O[0]-b*k/4,O[1]+b*k*.433];return polyg([D,C_,B,A],['D','C','B','A'])+ln(A,C_,RD,2.5)+ln(B,D,BU,2.5)+C(O[0],O[1],4,ENC,'none',0)+T(O[0]+14,O[1]-7,'O',{s:14,b:1})}
-function figCong(a,b,g,e){var k=Math.min(13,120/(b*Math.sin(g*Math.PI/180)||1),120/Math.max(a,b)),s='';
+function figDiag(a,b){var k=10,O=[340,270],A=[O[0]-a*k/2,O[1]],C_=[O[0]+a*k/2,O[1]],B=[O[0]+b*k/4,O[1]-b*k*.433],D=[O[0]-b*k/4,O[1]+b*k*.433];return polyg([D,C_,B,A],['D','C','B','A'])+ln(A,C_,RD,2.5)+ln(B,D,BU,2.5)+C(O[0],O[1],4,ENC,'none',0)+T(O[0]+16,O[1]+22,'O',{s:14,b:1})}
+function figCong(a,b,g,e){var k=Math.min(24,120/(b*Math.sin(g*Math.PI/180)||1),120/Math.max(a,b)),s='';
  [[170,['A','B','C']],[450,['D','E','F']]].forEach(function(t){var A=[t[0]+Math.max(0,-b*k*Math.cos(g*Math.PI/180)),345],B=[A[0]+a*k,345],C2=pA(A[0],345,b*k,g),p=[A,B,C2];
-  s+=polyg(p,t[1])+coin(A,B,C2,20,RD,g+'°')+T((A[0]+B[0])/2,362,a+' cm',{s:12,b:1,f:BU})+T((A[0]+C2[0])/2-24,(345+C2[1])/2,b+' cm',{s:12,b:1,f:GN})});return s}
+  s+=polyg(p,t[1])+coin(A,B,C2,20,RD,g+'°')+T((A[0]+B[0])/2,362,a+' cm',{s:12,b:1,f:BU})+T((A[0]+C2[0])/2-12,(345+C2[1])/2,b+' cm',{s:12,b:1,f:GN,a:'end'})});return s}
 /* L7 */
 var ANG=[sm('a','angle (°)',20,160,50)];
 function paral(a){var r=a*Math.PI/180,dx=60/Math.tan(r);return L(470,250,660,250,ENC,2)+L(470,310,660,310,ENC,2)+L(565-dx*.9,334,565+dx*.9,226,'var(--ta)',2)}
